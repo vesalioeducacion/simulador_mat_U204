@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATEMÁTICA - PreMédico (Fracciones Algebraicas - UCCuyo)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f7f9f6;
+        }
+        .math-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        /* Paleta Verde Oliva (U UCCuyo - U1-01) */
+        .text-accent { color: #436600; }
+        .bg-accent { background-color: #436600; }
+        .bg-accent-hover:hover { background-color: #324d00; }
+        .bg-accent-light { background-color: #f1f6eb; }
+        .border-accent { border-color: #436600; }
+        
+        .focus-accent:focus {
+            border-color: #436600;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 102, 0, 0.2);
+        }
+        
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Pizarra inteligente styles */
+        .pizarra-bg {
+            background-color: #0f172a; /* Slate 900 */
+        }
+        .pizarra-border {
+            border-color: #1e293b;
+        }
+
+        /* Tachado en rojo para simplificaciones */
+        .canceled-term {
+            text-decoration: line-through;
+            color: #ef4444; /* Rojo */
+        }
+    </style>
+    <!-- MathJax -->
+    <script>
+        window.MathJax = {
+            loader: { load: ['[tex]/cancel'] },
+            tex: {
+                packages: { '[+]': ['cancel'] },
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Cabecera Institucional UCCuyo -->
+    <header class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-accent flex items-center justify-center text-white font-bold text-xl shadow-md">
+                    M
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-gray-800 tracking-wide uppercase">MATEMÁTICA</h1>
+                    <p class="text-xs text-gray-500 font-semibold">PreMédico (Facultad de Cs. Médicas - UCCuyo)</p>
+                </div>
+            </div>
+            <!-- Botón Tutorial -->
+            <button onclick="openTutorial()" class="flex items-center gap-1.5 px-3 py-1.5 bg-accent text-white text-xs font-semibold rounded-lg shadow-sm hover:opacity-90 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Guía de Uso
+            </button>
+        </div>
+    </header>
+
+    <!-- Modal de Tutorial -->
+    <div id="tutorial-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl border border-gray-100 flex flex-col gap-4 relative animate-in fade-in zoom-in-95 duration-200">
+            <button onclick="closeTutorial()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                <span class="text-accent text-lg">💡</span> Guía de Fracciones Algebraicas
+            </h3>
+            <div class="space-y-3.5 text-xs text-slate-600 leading-relaxed overflow-y-auto max-h-[380px] pr-2 custom-scroll">
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                    <strong class="text-accent text-xs block mb-1">✍️ 1. Carga de Expresiones</strong>
+                    Escribe dos fracciones en las casillas $F_1(x)$ y $F_2(x)$ (ej: <code>(x^2 - 4) / (x + 2)</code>). Utiliza paréntesis para demarcar numeradores y denominadores.
+                </div>
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                    <strong class="text-accent text-xs block mb-1">⚙️ 2. Elección de la Operación</strong>
+                    Selecciona entre Suma, Resta, Multiplicación y División. El simulador adaptará el procedimiento de resolución dinámicamente.
+                </div>
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                    <strong class="text-accent text-xs block mb-1">🔬 3. Factorización de Términos</strong>
+                    El motor descompone numeradores y denominadores aplicando Factor Común, Diferencia de Cuadrados y Trinomio Cuadrado Perfecto. Cada factor incluye una tarjeta explicativa de su regla.
+                </div>
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                    <strong class="text-accent text-xs block mb-1">✂️ 4. Simplificación y Verificador de Equivalencia</strong>
+                    Observa la cancelación de términos idénticos tachados en **rojo**. Descubre las restricciones del dominio y prueba la veracidad de la simplificación ingresando un valor $x$ cualquiera en el **Verificador Numérico** al final de la pizarra para constatar que ambas expresiones dan el mismo resultado.
+                </div>
+            </div>
+            <div class="mt-2">
+                <button onclick="closeTutorial()" class="w-full bg-accent text-white font-semibold py-2.5 rounded-lg text-xs hover:opacity-90 transition">¡Comenzar Actividad!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="flex-1 max-w-6xl w-full mx-auto p-4 md:p-6 flex flex-col lg:flex-row gap-6">
+        
+        <!-- Menú de Navegación Lateral -->
+        <nav class="w-full lg:w-64 flex flex-row lg:flex-col gap-2 bg-white p-3 rounded-2xl shadow-sm border border-gray-100 overflow-x-auto lg:overflow-x-visible whitespace-nowrap lg:whitespace-normal sticky top-20 h-fit">
+            <div class="bg-accent text-white flex-1 lg:flex-none text-left py-2.5 px-4 rounded-xl text-sm font-semibold shadow-sm select-none">
+                Laboratorio
+            </div>
+        </nav>
+
+        <!-- Contenedor Principal de Actividad -->
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Columna Izquierda: Entradas e Historial -->
+            <div class="lg:col-span-5 space-y-4">
+                
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col gap-4">
+                    <h3 class="text-sm font-bold text-slate-800 border-b border-slate-100 pb-2">Entrada de Fracciones</h3>
+                    
+                    <!-- F1 -->
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Fracción F₁(x) = P(x) / Q(x)</label>
+                        <input type="text" id="fraction-1" value="(x^2 - 4) / (x + 2)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-xs font-mono font-bold text-slate-800 focus-accent" placeholder="Ej: (x^2 - 4)/(x + 2)">
+                    </div>
+
+                    <!-- Operación -->
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Operación</label>
+                        <select id="operation-select" onchange="processAlgebraicFractions()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-xs font-semibold focus-accent">
+                            <option value="mult" selected>Multiplicación ( · )</option>
+                            <option value="div">División ( ÷ )</option>
+                            <option value="sum">Suma ( + )</option>
+                            <option value="sub">Resta ( - )</option>
+                        </select>
+                    </div>
+
+                    <!-- F2 -->
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Fracción F₂(x) = R(x) / S(x)</label>
+                        <input type="text" id="fraction-2" value="(x + 3) / (x - 2)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-xs font-mono font-bold text-slate-800 focus-accent" placeholder="Ej: (x + 3)/(x - 2)">
+                    </div>
+
+                    <!-- Teclado Matemático Integrado -->
+                    <div class="flex flex-col gap-1">
+                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wide">Teclado de Expresiones</span>
+                        <div class="grid grid-cols-5 gap-1.5 text-xs font-bold text-slate-700">
+                            <button onclick="writeToActiveInput('x')" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-lg transition">x</button>
+                            <button onclick="writeToActiveInput('^2')" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-lg transition">x²</button>
+                            <button onclick="writeToActiveInput('+')" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-lg transition">+</button>
+                            <button onclick="writeToActiveInput('-')" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-lg transition">-</button>
+                            <button onclick="writeToActiveInput('/')" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-lg transition">/</button>
+                        </div>
+                    </div>
+
+                    <button onclick="processAlgebraicFractions()" class="w-full py-2.5 bg-accent hover:opacity-90 text-white rounded-xl text-xs font-bold transition shadow-md">
+                        Calcular y Simplificar
+                    </button>
+                </div>
+
+                <!-- Preview de Expresión -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col gap-2">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide block mb-1">Expresión de Entrada</span>
+                    <div id="input-latex-preview" class="p-4 bg-slate-50 border border-slate-150 rounded-xl text-center text-sm text-slate-800 min-h-[60px] flex items-center justify-center overflow-x-auto">
+                        <!-- LaTeX -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Pizarra paso a paso (Pizarra Inteligente) -->
+            <div class="lg:col-span-7 space-y-4">
+                
+                <div class="pizarra-bg text-slate-100 p-6 rounded-2xl shadow-lg flex flex-col gap-6">
+                    <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+                        <h3 class="text-sm font-bold text-blue-400 tracking-wide uppercase">Pizarra de Operaciones Algebraicas</h3>
+                        <span class="text-[9px] font-bold bg-slate-800 px-2 py-0.5 rounded text-slate-400">Paso a Paso</span>
+                    </div>
+
+                    <div id="steps-output" class="space-y-6 text-xs leading-relaxed">
+                        <!-- Pasos dinámicos -->
+                    </div>
+                </div>
+
+                <!-- Módulo Explicaciones de Propiedades (Acordeón o Tarjeta) -->
+                <div id="properties-explanation-box" class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col gap-3 hidden">
+                    <h4 class="text-xs font-bold text-slate-800 border-b border-slate-100 pb-2">Propiedades Algebraicas Aplicadas</h4>
+                    <div id="properties-list" class="space-y-2 text-xs text-slate-600 leading-relaxed">
+                        <!-- Explicación de propiedades -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-6">
+        <div class="max-w-6xl mx-auto px-4 py-3 text-center text-xs text-gray-500 font-semibold tracking-wide">
+            Desarrollado por vesalio - Todos los derechos reservados
+        </div>
+    </footer>
+
+    <!-- Lógica de Simulación -->
+    <script>
+        // --- VARIABLES DE EVALUACIÓN NUMÉRICA GLOBAL ---
+        let activeEvalPolys = {};
+        let activeEvalOp = "";
+        let activeEvalRestrictions = [];
+        let activeSimplifiedResObj = null;
+
+        // --- SEGUIMIENTO DE INPUT ACTIVO ---
+        let activeInputId = "fraction-1";
+        document.getElementById('fraction-1').addEventListener('focus', () => activeInputId = "fraction-1");
+        document.getElementById('fraction-2').addEventListener('focus', () => activeInputId = "fraction-2");
+
+        function writeToActiveInput(str) {
+            const input = document.getElementById(activeInputId);
+            if (input) {
+                const start = input.selectionStart || 0;
+                const end = input.selectionEnd || 0;
+                const val = input.value;
+                input.value = val.substring(0, start) + str + val.substring(end);
+                input.focus();
+                // Colocar cursor después de la inserción
+                input.selectionStart = input.selectionEnd = start + str.length;
+                processAlgebraicFractions();
+            }
+        }
+
+        // --- PARSER DE POLINOMIOS ---
+        function parsePolynomial(str) {
+            str = str.replace(/\s+/g, "");
+            const poly = { 2: 0, 1: 0, 0: 0 };
+            
+            // Separar términos manteniendo el signo
+            const terms = str.match(/[+-]?[^+-]+/g) || [str];
+            for (let term of terms) {
+                if (!term) continue;
+                if (term.includes('x')) {
+                    let coef = 1;
+                    let exp = 1;
+                    if (term.includes('x^2')) {
+                        exp = 2;
+                        let coeffPart = term.split('x^2')[0];
+                        if (coeffPart === "+" || coeffPart === "") coef = 1;
+                        else if (coeffPart === "-") coef = -1;
+                        else coef = parseFloat(coeffPart) || 1;
+                    } else {
+                        exp = 1;
+                        let coeffPart = term.split('x')[0];
+                        if (coeffPart === "+" || coeffPart === "") coef = 1;
+                        else if (coeffPart === "-") coef = -1;
+                        else coeffPart = coeffPart === "0" ? 0 : parseFloat(coeffPart) || 1;
+                    }
+                    poly[exp] = coef;
+                } else {
+                    poly[0] = parseFloat(term) || 0;
+                }
+            }
+            return poly;
+        }
+
+        // --- DETECTOR DE MÁXIMO COMÚN DIVISOR (GCD) ---
+        function getGCD(a, b) {
+            a = Math.round(Math.abs(a));
+            b = Math.round(Math.abs(b));
+            while (b) {
+                let t = b;
+                b = a % b;
+                a = t;
+            }
+            return a;
+        }
+
+        function getPolynomialGCD(poly) {
+            const vals = Object.values(poly).filter(v => v !== 0);
+            if (vals.length === 0) return 1;
+            let gcd = vals[0];
+            for (let i = 1; i < vals.length; i++) {
+                gcd = getGCD(gcd, vals[i]);
+            }
+            return gcd;
+        }
+
+        // --- FACTORIZACIÓN ---
+        function factorPolynomial(poly) {
+            // Retorna un objeto con la lista de factores { const: K, factors: [...] }
+            // Cada factor en la lista es { type: 'linear'|'quadratic', val: r, a: A, b: B, c: C }
+            const res = { coeff: 1, factors: [], method: [] };
+
+            // Clonar polinomio
+            const p = { 2: poly[2]||0, 1: poly[1]||0, 0: poly[0]||0 };
+
+            // 1. Extraer Factor Común numérico
+            const gcd = getPolynomialGCD(p);
+            if (gcd > 1 && (p[2] !== 0 || p[1] !== 0 || p[0] !== 0)) {
+                res.coeff = gcd;
+                p[2] /= gcd;
+                p[1] /= gcd;
+                p[0] /= gcd;
+                res.method.push(`Factor Común de ${gcd}`);
+            }
+
+            // Si es lineal: Ax + B
+            if (p[2] === 0 && p[1] !== 0) {
+                // Si el coeficiente de x es diferente de 1, lo extraemos como factor común algebraico
+                if (p[1] !== 1) {
+                    res.coeff *= p[1];
+                    const root = -p[0] / p[1];
+                    res.factors.push({ type: 'linear', val: root });
+                    res.method.push(`Factor Común del coeficiente principal ${p[1]}`);
+                } else {
+                    res.factors.push({ type: 'linear', val: -p[0] });
+                }
+            } 
+            // Si es cuadrático: Ax^2 + Bx + C
+            else if (p[2] !== 0) {
+                const a = p[2];
+                const b = p[1];
+                const c = p[0];
+
+                // Extraer el coeficiente principal A
+                if (a !== 1) {
+                    res.coeff *= a;
+                    p[2] = 1;
+                    p[1] /= a;
+                    p[0] /= a;
+                }
+
+                const disc = b*b - 4*a*c;
+                
+                // Trinomio Cuadrado Perfecto
+                if (disc === 0) {
+                    const r = -b / (2*a);
+                    res.factors.push({ type: 'linear', val: r });
+                    res.factors.push({ type: 'linear', val: r });
+                    res.method.push("Trinomio Cuadrado Perfecto");
+                } 
+                // Diferencia de Cuadrados (si b === 0 y c/a < 0)
+                else if (b === 0 && c/a < 0) {
+                    const r = Math.sqrt(-c/a);
+                    res.factors.push({ type: 'linear', val: r });
+                    res.factors.push({ type: 'linear', val: -r });
+                    res.method.push("Diferencia de Cuadrados");
+                }
+                // Trinomio de segundo grado con dos raíces reales
+                else if (disc > 0) {
+                    const r1 = (-b + Math.sqrt(disc)) / (2*a);
+                    const r2 = (-b - Math.sqrt(disc)) / (2*a);
+                    res.factors.push({ type: 'linear', val: r1 });
+                    res.factors.push({ type: 'linear', val: r2 });
+                    res.method.push("Resolvente Cuadrática");
+                }
+                // Irreducible en los Reales
+                else {
+                    res.factors.push({ type: 'quadratic', a: p[2], b: p[1], c: p[0] });
+                    res.method.push("Expresión irreducible");
+                }
+            } else if (p[0] !== 0) {
+                res.coeff *= p[0];
+            }
+
+            return res;
+        }
+
+        // --- RENDERIZADO LATEX DE FACTORES ---
+        function formatFactoredLaTeX(factoredObj) {
+            let terms = [];
+            if (factoredObj.coeff !== 1) {
+                terms.push(Number(factoredObj.coeff.toFixed(2)).toString());
+            }
+            for (let f of factoredObj.factors) {
+                if (f.type === 'linear') {
+                    const signText = f.val >= 0 ? "-" : "+";
+                    const val = Number(Math.abs(f.val).toFixed(2));
+                    terms.push(`(x ${signText} ${val})`);
+                } else {
+                    // Irreducible
+                    terms.push(`(x^2 + ${Number(f.c.toFixed(2))})`);
+                }
+            }
+            return terms.join("");
+        }
+
+        // --- MÉTODOS DE SIMPLIFICACIÓN Y OPERACIONES ---
+        function processAlgebraicFractions() {
+            const rawF1 = document.getElementById('fraction-1').value;
+            const rawF2 = document.getElementById('fraction-2').value;
+            const op = document.getElementById('operation-select').value;
+
+            // Limpieza de paréntesis e inputs
+            const cleanFraction = (str) => {
+                const parts = str.split('/');
+                const num = parts[0] ? parts[0].replace(/^\s*\(|\)\s*$/g, '') : "1";
+                const den = parts[1] ? parts[1].replace(/^\s*\(|\)\s*$/g, '') : "1";
+                return { num, den };
+            };
+
+            const f1Data = cleanFraction(rawF1);
+            const f2Data = cleanFraction(rawF2);
+
+            const p_poly = parsePolynomial(f1Data.num);
+            const q_poly = parsePolynomial(f1Data.den);
+            const r_poly = parsePolynomial(f2Data.num);
+            const s_poly = parsePolynomial(f2Data.den);
+
+            // Factorizar
+            const p_fac = factorPolynomial(p_poly);
+            const q_fac = factorPolynomial(q_poly);
+            const r_fac = factorPolynomial(r_poly);
+            const s_fac = factorPolynomial(s_poly);
+
+            // Renderizar Entrada en Preview
+            const opSymbol = op === 'sum' ? '+' : op === 'sub' ? '-' : op === 'mult' ? '\\cdot' : '\\div';
+            document.getElementById('input-latex-preview').innerHTML = `
+                $$\\left(\\frac{${formatPolynomialLaTeX(p_poly)}}{${formatPolynomialLaTeX(q_poly)}}\\right) ${opSymbol} \\left(\\frac{${formatPolynomialLaTeX(r_poly)}}{${formatPolynomialLaTeX(s_poly)}}\\right)$$
+            `;
+
+            // Ejecutar operaciones paso a paso
+            const stepsDiv = document.getElementById('steps-output');
+            const propertiesDiv = document.getElementById('properties-list');
+            const propertiesBox = document.getElementById('properties-explanation-box');
+
+            let html = "";
+            let propsHtml = "";
+
+            // Paso 1: Factorización Individual
+            html += `
+                <div>
+                    <span class="text-blue-400 font-bold block mb-1">Paso 1: Factorización de términos</span>
+                    <p class="mb-2">Descomponemos los numeradores y denominadores en sus factores irreducibles:</p>
+                    <ul class="list-disc list-inside space-y-1 bg-slate-800/50 p-3 rounded-lg border border-slate-700 font-mono text-[11px]">
+                        <li>Numerador 1: $P(x) = ${formatPolynomialLaTeX(p_poly)} \\rightarrow ${formatFactoredLaTeX(p_fac)}$ ${p_fac.method.length > 0 ? '(' + p_fac.method.join(', ') + ')' : ''}</li>
+                        <li>Denominador 1: $Q(x) = ${formatPolynomialLaTeX(q_poly)} \\rightarrow ${formatFactoredLaTeX(q_fac)}$ ${q_fac.method.length > 0 ? '(' + q_fac.method.join(', ') + ')' : ''}</li>
+                        <li>Numerador 2: $R(x) = ${formatPolynomialLaTeX(r_poly)} \\rightarrow ${formatFactoredLaTeX(r_fac)}$ ${r_fac.method.length > 0 ? '(' + r_fac.method.join(', ') + ')' : ''}</li>
+                        <li>Denominador 2: $S(x) = ${formatPolynomialLaTeX(s_poly)} \\rightarrow ${formatFactoredLaTeX(s_fac)}$ ${s_fac.method.length > 0 ? '(' + s_fac.method.join(', ') + ')' : ''}</li>
+                    </ul>
+                </div>
+            `;
+
+            // Calcular restricciones del dominio (Denominadores no nulos)
+            const restrictions = [];
+            const addRestriction = (facList) => {
+                for (let f of facList.factors) {
+                    if (f.type === 'linear' && !restrictions.includes(f.val)) {
+                        restrictions.push(f.val);
+                    }
+                }
+            };
+            addRestriction(q_fac);
+            addRestriction(s_fac);
+            if (op === 'div') {
+                // En división, el numerador de la segunda fracción también se convierte en denominador
+                addRestriction(r_fac);
+            }
+
+            // Operaciones matemáticas
+            if (op === 'mult' || op === 'div') {
+                // Combinar numeradores y denominadores
+                let finalNumFactors = [];
+                let finalDenFactors = [];
+                let finalNumCoeff = 1;
+                let finalDenCoeff = 1;
+
+                if (op === 'mult') {
+                    finalNumFactors = [...p_fac.factors, ...r_fac.factors];
+                    finalDenFactors = [...q_fac.factors, ...s_fac.factors];
+                    finalNumCoeff = p_fac.coeff * r_fac.coeff;
+                    finalDenCoeff = q_fac.coeff * s_fac.coeff;
+
+                    html += `
+                        <div>
+                            <span class="text-blue-400 font-bold block mb-1">Paso 2: Planteo de la Multiplicación</span>
+                            <p class="mb-2">Multiplicamos numeradores con numeradores y denominadores con denominadores:</p>
+                            <div class="text-center bg-slate-800/40 py-2.5 rounded-lg text-sm">
+                                $$\\frac{${formatFactoredLaTeX(p_fac)} \\cdot ${formatFactoredLaTeX(r_fac)}}{${formatFactoredLaTeX(q_fac)} \\cdot ${formatFactoredLaTeX(s_fac)}}$$
+                            </div>
+                        </div>
+                    `;
+                } else { // Division
+                    finalNumFactors = [...p_fac.factors, ...s_fac.factors];
+                    finalDenFactors = [...q_fac.factors, ...r_fac.factors];
+                    finalNumCoeff = p_fac.coeff * s_fac.coeff;
+                    finalDenCoeff = q_fac.coeff * r_fac.coeff;
+
+                    html += `
+                        <div>
+                            <span class="text-blue-400 font-bold block mb-1">Paso 2: Planteo de la División</span>
+                            <p class="mb-2">Invertimos la segunda fracción y multiplicamos (producto cruzado):</p>
+                            <div class="text-center bg-slate-800/40 py-2.5 rounded-lg text-sm">
+                                $$\\frac{${formatFactoredLaTeX(p_fac)} \\cdot ${formatFactoredLaTeX(s_fac)}}{${formatFactoredLaTeX(q_fac)} \\cdot ${formatFactoredLaTeX(r_fac)}}$$
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // Paso 3: Simplificación de factores comunes
+                // Trazado de cancelados
+                let cancelNumStr = "";
+                let cancelDenStr = "";
+
+                // Marcar cancelados
+                const numCanceledIndices = new Set();
+                const denCanceledIndices = new Set();
+
+                for (let i = 0; i < finalNumFactors.length; i++) {
+                    const nf = finalNumFactors[i];
+                    if (nf.type !== 'linear') continue;
+                    
+                    for (let j = 0; j < finalDenFactors.length; j++) {
+                        const df = finalDenFactors[j];
+                        if (df.type !== 'linear') continue;
+
+                        if (!denCanceledIndices.has(j) && Math.abs(nf.val - df.val) < 0.01) {
+                            numCanceledIndices.add(i);
+                            denCanceledIndices.add(j);
+                            break;
+                        }
+                    }
+                }
+
+                // Generar cadenas LaTeX tachadas
+                const buildCanceledLaTeX = (factors, coeff, canceledIndices) => {
+                    let parts = [];
+                    if (coeff !== 1) parts.push(coeff.toString());
+                    for (let k = 0; k < factors.length; k++) {
+                        const f = factors[k];
+                        let fStr = "";
+                        if (f.type === 'linear') {
+                            const signText = f.val >= 0 ? "-" : "+";
+                            fStr = `(x ${signText} ${Number(Math.abs(f.val).toFixed(2))})`;
+                        } else {
+                            fStr = `(x^2 + ${Number(f.c.toFixed(2))})`;
+                        }
+                        if (canceledIndices.has(k)) {
+                            parts.push(`\\cancel{${fStr}}`);
+                        } else {
+                            parts.push(fStr);
+                        }
+                    }
+                    return parts.length === 0 ? "1" : parts.join("");
+                };
+
+                cancelNumStr = buildCanceledLaTeX(finalNumFactors, finalNumCoeff, numCanceledIndices);
+                cancelDenStr = buildCanceledLaTeX(finalDenFactors, finalDenCoeff, denCanceledIndices);
+
+                html += `
+                    <div>
+                        <span class="text-blue-400 font-bold block mb-1">Paso 3: Cancelación de factores idénticos</span>
+                        <p class="mb-2">Identificamos los binomios presentes tanto en el numerador como en el denominador y los tachamos:</p>
+                        <div class="text-center bg-slate-800/40 py-2.5 rounded-lg text-sm text-red-400 font-bold">
+                            $$\\frac{${cancelNumStr}}{${cancelDenStr}}$$
+                        </div>
+                    </div>
+                `;
+
+                // Resultado final
+                const cleanNumFactors = finalNumFactors.filter((_, idx) => !numCanceledIndices.has(idx));
+                const cleanDenFactors = finalDenFactors.filter((_, idx) => !denCanceledIndices.has(idx));
+
+                // Reducir coeficientes
+                const commonCoeffGCD = getGCD(finalNumCoeff, finalDenCoeff);
+                let resNumCoeff = finalNumCoeff / commonCoeffGCD;
+                let resDenCoeff = finalDenCoeff / commonCoeffGCD;
+
+                const resNumObj = { coeff: resNumCoeff, factors: cleanNumFactors };
+                const resDenObj = { coeff: resDenCoeff, factors: cleanDenFactors };
+                activeSimplifiedResObj = { num: resNumObj, den: resDenObj };
+
+                const finalNumLaTeX = formatFactoredLaTeX(resNumObj) || "1";
+                const finalDenLaTeX = formatFactoredLaTeX(resDenObj) || "1";
+
+                const resString = finalDenLaTeX === "1" ? finalNumLaTeX : `\\frac{${finalNumLaTeX}}{${finalDenLaTeX}}`;
+
+                html += `
+                    <div class="pt-4 border-t border-slate-700">
+                        <span class="text-emerald-400 font-bold text-sm block mb-1">Resultado Final Simplificado</span>
+                        <div class="text-center bg-emerald-950/40 py-3 rounded-lg text-lg text-emerald-400 font-bold">
+                            $$F(x) = ${resString}$$
+                        </div>
+                        <div class="mt-3 text-[10px] text-slate-400 leading-relaxed">
+                            <strong>Restricciones de Dominio:</strong> El denominador original no puede ser cero. Por lo tanto, el dominio es $\\text{Dom}(F) = \\mathbb{R} - \\{${restrictions.map(r => Number(r.toFixed(2))).join(', ')}\\}$.
+                        </div>
+                    </div>
+                `;
+
+                propsHtml += `
+                    <li><strong>Propiedad Distributiva e Inversa:</strong> Al multiplicar fracciones algebraicas $a/b \\cdot c/d = (ac)/(bd)$.</li>
+                    <li><strong>Regla de Cancelación:</strong> Si un factor $(x - k)$ está arriba y abajo multiplicando, representa una división del mismo número por sí mismo, dando 1 (simplificación).</li>
+                `;
+            } 
+            else { // Suma y Resta
+                // Encontrar el MCM de los denominadores Q y S
+                // El MCM consiste en agrupar todos los factores de Q y S al mayor exponente
+                let mcmFactors = [];
+                let mcmCoeff = q_fac.coeff * s_fac.coeff / getGCD(q_fac.coeff, s_fac.coeff);
+
+                // Como son de grado 1 y 2, podemos buscar factores únicos
+                const uniqueFactors = [];
+                
+                const addUnique = (f) => {
+                    let found = false;
+                    for (let u of uniqueFactors) {
+                        if (f.type === 'linear' && u.type === 'linear' && Math.abs(f.val - u.val) < 0.01) {
+                            u.count = Math.max(u.count, 1);
+                            found = true;
+                        }
+                    }
+                    if (!found) {
+                        uniqueFactors.push({ ...f, count: 1 });
+                    }
+                };
+
+                q_fac.factors.forEach(addUnique);
+                s_fac.factors.forEach(addUnique);
+
+                // Expandir conteo si hay multiplicidades repetidas dentro de uno solo (ej. TCP)
+                const countMultiplicity = (facList, val) => {
+                    return facList.factors.filter(f => f.type === 'linear' && Math.abs(f.val - val) < 0.01).length;
+                };
+
+                for (let u of uniqueFactors) {
+                    if (u.type === 'linear') {
+                        const mQ = countMultiplicity(q_fac, u.val);
+                        const mS = countMultiplicity(s_fac, u.val);
+                        u.count = Math.max(mQ, mS);
+                    }
+                }
+
+                // Generar lista de factores del MCM
+                for (let u of uniqueFactors) {
+                    for (let k = 0; k < u.count; k++) {
+                        mcmFactors.push({ type: u.type, val: u.val, c: u.c });
+                    }
+                }
+
+                const mcmObj = { coeff: mcmCoeff, factors: mcmFactors };
+                const mcmLaTeX = formatFactoredLaTeX(mcmObj);
+
+                // Paso 2: Mostrar el MCM
+                html += `
+                    <div>
+                        <span class="text-blue-400 font-bold block mb-1">Paso 2: Obtener el Mínimo Común Múltiplo (MCM)</span>
+                        <p class="mb-2">El MCM de los denominadores $Q(x) = ${formatFactoredLaTeX(q_fac)}$ y $S(x) = ${formatFactoredLaTeX(s_fac)}$ es:</p>
+                        <div class="text-center bg-slate-800/40 py-2 text-sm font-bold text-blue-400">
+                            $$\\text{MCM} = ${mcmLaTeX}$$
+                        </div>
+                    </div>
+                `;
+
+                // Paso 3: Consolidar numeradores
+                // Dividir el MCM por cada denominador original y multiplicar por el numerador original
+                // Como son polinomios cuadráticos/lineales sencillos, podemos simplificar manualmente los factores
+                // Dividir mcmObj / q_fac
+                const getMissingFactors = (mcm, original) => {
+                    const resFac = [];
+                    // Clonamos los factores del MCM
+                    const tempMcm = [...mcm.factors];
+                    for (let f of original.factors) {
+                        const idx = tempMcm.findIndex(m => m.type === 'linear' && Math.abs(m.val - f.val) < 0.01);
+                        if (idx !== -1) {
+                            tempMcm.splice(idx, 1);
+                        }
+                    }
+                    return tempMcm;
+                };
+
+                const f1Multiplier = getMissingFactors(mcmObj, q_fac);
+                const f2Multiplier = getMissingFactors(mcmObj, s_fac);
+
+                const f1MultiplierLaTeX = formatFactoredLaTeX({ coeff: mcmCoeff / q_fac.coeff, factors: f1Multiplier });
+                const f2MultiplierLaTeX = formatFactoredLaTeX({ coeff: mcmCoeff / s_fac.coeff, factors: f2Multiplier });
+
+                const term1Str = `${formatFactoredLaTeX(p_fac)}${f1MultiplierLaTeX === "1" ? "" : f1MultiplierLaTeX}`;
+                const term2Str = `${formatFactoredLaTeX(r_fac)}${f2MultiplierLaTeX === "1" ? "" : f2MultiplierLaTeX}`;
+
+                const consolidatedOp = op === 'sum' ? '+' : '-';
+
+                html += `
+                    <div>
+                        <span class="text-blue-400 font-bold block mb-1">Paso 3: Homogeneización de numeradores</span>
+                        <p class="mb-2">Multiplicamos cada numerador por los factores faltantes para completar el MCM:</p>
+                        <div class="text-center bg-slate-800/40 py-2.5 rounded-lg text-sm">
+                            $$\\frac{${term1Str} ${consolidatedOp} ${term2Str}}{${mcmLaTeX}}$$
+                        </div>
+                    </div>
+                `;
+
+                // Paso 4: Expandir y operar el numerador consolidado
+                // Para no complicar con expansión algebraica arbitraria, resolvemos numéricamente para obtener el polinomio resultante
+                // P_new(x) = P(x)*M1(x) +/- R(x)*M2(x)
+                // Multiplicamos coeficientes
+                const evaluatePolyAt = (poly, x) => {
+                    return (poly[2]||0)*x*x + (poly[1]||0)*x + (poly[0]||0);
+                };
+
+                const evalM1At = (x) => {
+                    let prod = mcmCoeff / q_fac.coeff;
+                    f1Multiplier.forEach(f => {
+                        prod *= (x - f.val);
+                    });
+                    return prod;
+                };
+
+                const evalM2At = (x) => {
+                    let prod = mcmCoeff / s_fac.coeff;
+                    f2Multiplier.forEach(f => {
+                        prod *= (x - f.val);
+                    });
+                    return prod;
+                };
+
+                // Hallar polinomio consolidado evaluando en 3 puntos para resolver coeficientes de Ax^2 + Bx + C
+                const pts = [0, 1, 2];
+                const vals = pts.map(x => {
+                    const term1 = evaluatePolyAt(p_poly, x) * evalM1At(x);
+                    const term2 = evaluatePolyAt(r_poly, x) * evalM2At(x);
+                    return op === 'sum' ? term1 + term2 : term1 - term2;
+                });
+
+                // Resolver sistema de ecuaciones para Ax^2 + Bx + C:
+                // x=0 => C = vals[0]
+                // x=1 => A + B + C = vals[1]
+                // x=2 => 4A + 2B + C = vals[2]
+                const C_res = vals[0];
+                const B_res = (4*vals[1] - vals[2] - 3*C_res) / 2;
+                const A_res = vals[1] - B_res - C_res;
+
+                const resultNumeratorPoly = { 
+                    2: Math.round(A_res*100)/100, 
+                    1: Math.round(B_res*100)/100, 
+                    0: Math.round(C_res*100)/100 
+                };
+
+                const resultNumeratorFac = factorPolynomial(resultNumeratorPoly);
+
+                // Simplificación contra el MCM
+                const numCanceledIndices = new Set();
+                const mcmCanceledIndices = new Set();
+
+                for (let i = 0; i < resultNumeratorFac.factors.length; i++) {
+                    const nf = resultNumeratorFac.factors[i];
+                    if (nf.type !== 'linear') continue;
+
+                    for (let j = 0; j < mcmFactors.length; j++) {
+                        const mf = mcmFactors[j];
+                        if (mf.type !== 'linear') continue;
+
+                        if (!mcmCanceledIndices.has(j) && Math.abs(nf.val - mf.val) < 0.01) {
+                            numCanceledIndices.add(i);
+                            mcmCanceledIndices.add(j);
+                            break;
+                        }
+                    }
+                }
+
+                // Formatear cancelado
+                const buildCanceledLaTeXSum = (factors, coeff, canceledIndices) => {
+                    let parts = [];
+                    if (coeff !== 1) parts.push(coeff.toString());
+                    for (let k = 0; k < factors.length; k++) {
+                        const f = factors[k];
+                        let fStr = "";
+                        if (f.type === 'linear') {
+                            const signText = f.val >= 0 ? "-" : "+";
+                            fStr = `(x ${signText} ${Number(Math.abs(f.val).toFixed(2))})`;
+                        } else {
+                            fStr = `(x^2 + ${Number(f.c.toFixed(2))})`;
+                        }
+                        if (canceledIndices.has(k)) {
+                            parts.push(`\\cancel{${fStr}}`);
+                        } else {
+                            parts.push(fStr);
+                        }
+                    }
+                    return parts.length === 0 ? "1" : parts.join("");
+                };
+
+                const cancelNumStr = buildCanceledLaTeXSum(resultNumeratorFac.factors, resultNumeratorFac.coeff, numCanceledIndices);
+                const cancelDenStr = buildCanceledLaTeXSum(mcmFactors, mcmCoeff, mcmCanceledIndices);
+
+                html += `
+                    <div>
+                        <span class="text-blue-400 font-bold block mb-1">Paso 4: Suma y Simplificación del Numerador</span>
+                        <p class="mb-2">Expandimos los numeradores, sumamos los términos semejantes y simplificamos contra el MCM:</p>
+                        <div class="text-center bg-slate-800/40 py-2.5 rounded-lg text-sm text-red-400 font-bold">
+                            $$\\frac{${cancelNumStr}}{${cancelDenStr}}$$
+                        </div>
+                    </div>
+                `;
+
+                // Resultado final
+                const cleanNumFactors = resultNumeratorFac.factors.filter((_, idx) => !numCanceledIndices.has(idx));
+                const cleanDenFactors = mcmFactors.filter((_, idx) => !mcmCanceledIndices.has(idx));
+
+                const commonCoeffGCD = getGCD(resultNumeratorFac.coeff, mcmCoeff);
+                const resNumCoeff = resultNumeratorFac.coeff / commonCoeffGCD;
+                const resDenCoeff = mcmCoeff / commonCoeffGCD;
+
+                const resNumObj = { coeff: resNumCoeff, factors: cleanNumFactors };
+                const resDenObj = { coeff: resDenCoeff, factors: cleanDenFactors };
+                activeSimplifiedResObj = { num: resNumObj, den: resDenObj };
+
+                const finalNumLaTeX = formatFactoredLaTeX(resNumObj) || "1";
+                const finalDenLaTeX = formatFactoredLaTeX(resDenObj) || "1";
+
+                const resString = finalDenLaTeX === "1" ? finalNumLaTeX : `\\frac{${finalNumLaTeX}}{${finalDenLaTeX}}`;
+
+                html += `
+                    <div class="pt-4 border-t border-slate-700">
+                        <span class="text-emerald-400 font-bold text-sm block mb-1">Resultado Final Simplificado</span>
+                        <div class="text-center bg-emerald-950/40 py-3 rounded-lg text-lg text-emerald-400 font-bold">
+                            $$F(x) = ${resString}$$
+                        </div>
+                        <div class="mt-3 text-[10px] text-slate-400 leading-relaxed">
+                            <strong>Restricciones de Dominio:</strong> El dominio está determinado por todos los ceros de los denominadores originales: $\\text{Dom}(F) = \\mathbb{R} - \\{${restrictions.map(r => Number(r.toFixed(2))).join(', ')}\\}$.
+                        </div>
+                    </div>
+                `;
+
+                propsHtml += `
+                    <li><strong>Mínimo Común Múltiplo (MCM):</strong> Permite unificar denominadores distintos para sumar o restar los numeradores directamente.</li>
+                    <li><strong>Propiedad Distributiva:</strong> Para expandir los numeradores multiplicándolos por los factores sobrantes del MCM.</li>
+                `;
+            }
+
+            // Inyectar tarjeta de Verificación Numérica al HTML de la pizarra
+            html += `
+                <!-- Verificador Numérico Dinámico -->
+                <div class="mt-6 pt-4 border-t border-slate-750 flex flex-col gap-3">
+                    <span class="text-blue-400 font-bold text-xs block">🧪 Verificador de Equivalencia Numérica</span>
+                    <p class="text-[10px] text-slate-400 leading-relaxed">Prueba que ambas expresiones son equivalentes evaluándolas en un mismo valor $x$. Elige un número que no esté restringido:</p>
+                    
+                    <div class="flex items-center gap-2">
+                        <label class="text-[10px] text-slate-350 font-bold uppercase font-mono">Evaluar en x =</label>
+                        <input type="number" id="x-eval-val" value="${findSafeDefaultX(restrictions)}" step="any" oninput="runNumericalVerification()" class="w-20 bg-slate-800 border border-slate-650 rounded px-2.5 py-1 text-slate-100 font-mono text-xs focus:ring-2 focus:ring-blue-500 outline-none">
+                        <button onclick="runNumericalVerification()" class="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-[10px] font-bold transition shadow-sm">Evaluar</button>
+                    </div>
+
+                    <div id="eval-verification-result" class="p-3 bg-slate-800/60 rounded-xl border border-slate-700 text-[11px] leading-relaxed hidden">
+                        <!-- Resultados -->
+                    </div>
+                </div>
+            `;
+
+            // Guardar variables para evaluación global
+            activeEvalPolys = { p: p_poly, q: q_poly, r: r_poly, s: s_poly };
+            activeEvalOp = op;
+            activeEvalRestrictions = restrictions;
+
+            stepsDiv.innerHTML = html;
+            propertiesDiv.innerHTML = propsHtml;
+            propertiesBox.classList.remove('hidden');
+
+            // MathJax
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+
+            // Ejecutar la primera validación
+            setTimeout(runNumericalVerification, 150);
+        }
+
+        function findSafeDefaultX(restrictions) {
+            let candidate = 3;
+            while (restrictions.includes(candidate)) {
+                candidate++;
+            }
+            return candidate;
+        }
+
+        function runNumericalVerification() {
+            const inputEl = document.getElementById('x-eval-val');
+            if (!inputEl) return;
+            const inputVal = parseFloat(inputEl.value);
+            const resultBox = document.getElementById('eval-verification-result');
+            if (!resultBox) return;
+            
+            if (isNaN(inputVal)) {
+                resultBox.innerHTML = "<span class='text-amber-400 font-semibold'>Por favor ingresa un valor numérico para x.</span>";
+                resultBox.classList.remove('hidden');
+                return;
+            }
+
+            // Comprobar restricciones
+            const isRestricted = activeEvalRestrictions.some(r => Math.abs(r - inputVal) < 0.01);
+            if (isRestricted) {
+                resultBox.innerHTML = `
+                    <span class="text-rose-400 font-bold block mb-1">⚠️ Valor Restringido</span>
+                    El valor $x = ${inputVal}$ anula uno de los denominadores en la expresión original. Por definición del dominio, no es posible evaluar la fracción en este punto.
+                `;
+                resultBox.classList.remove('hidden');
+                if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise();
+                return;
+            }
+
+            // Evaluar expresión original
+            const evaluatePolyAt = (poly, x) => {
+                return (poly[2]||0)*x*x + (poly[1]||0)*x + (poly[0]||0);
+            };
+
+            const p_val = evaluatePolyAt(activeEvalPolys.p, inputVal);
+            const q_val = evaluatePolyAt(activeEvalPolys.q, inputVal);
+            const r_val = evaluatePolyAt(activeEvalPolys.r, inputVal);
+            const s_val = evaluatePolyAt(activeEvalPolys.s, inputVal);
+
+            if (q_val === 0 || s_val === 0) {
+                resultBox.innerHTML = "<span class='text-rose-400 font-semibold'>Error de división por cero en denominadores originales.</span>";
+                resultBox.classList.remove('hidden');
+                return;
+            }
+
+            const f1_val = p_val / q_val;
+            const f2_val = r_val / s_val;
+            
+            let origRes = 0;
+            if (activeEvalOp === 'mult') {
+                origRes = f1_val * f2_val;
+            } else if (activeEvalOp === 'div') {
+                origRes = f1_val / f2_val;
+            } else if (activeEvalOp === 'sum') {
+                origRes = f1_val + f2_val;
+            } else {
+                origRes = f1_val - f2_val;
+            }
+
+            // Evaluar expresión simplificada
+            const evaluateFactoredAt = (facObj, x) => {
+                let val = facObj.coeff;
+                facObj.factors.forEach(f => {
+                    if (f.type === 'linear') {
+                        val *= (x - f.val);
+                    } else {
+                        val *= (x*x + f.c);
+                    }
+                });
+                return val;
+            };
+
+            const simpNumVal = evaluateFactoredAt(activeSimplifiedResObj.num, inputVal);
+            const simpDenVal = evaluateFactoredAt(activeSimplifiedResObj.den, inputVal);
+            
+            if (simpDenVal === 0) {
+                resultBox.innerHTML = "<span class='text-rose-450 font-semibold'>El denominador simplificado dio cero.</span>";
+                resultBox.classList.remove('hidden');
+                return;
+            }
+            const simpRes = simpNumVal / simpDenVal;
+
+            // Comparar
+            const diff = Math.abs(origRes - simpRes);
+            const isEquivalent = diff < 1e-4;
+
+            const opSign = activeEvalOp === 'mult' ? '*' : activeEvalOp === 'div' ? '/' : activeEvalOp === 'sum' ? '+' : '-';
+
+            resultBox.innerHTML = `
+                <div class="flex flex-col gap-2">
+                    <div>
+                        <span class="text-slate-400 font-bold block mb-0.5">Expresión Original Evaluada:</span>
+                        <code>F₁(${inputVal}) ${opSign} F₂(${inputVal}) = (${p_val.toFixed(2)}/${q_val.toFixed(2)}) ${opSign} (${r_val.toFixed(2)}/${s_val.toFixed(2)}) = <strong class="text-slate-100">${origRes.toFixed(4)}</strong></code>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 font-bold block mb-0.5">Expresión Simplificada Evaluada:</span>
+                        <code>F(${inputVal}) = ${simpNumVal.toFixed(2)} / ${simpDenVal.toFixed(2)} = <strong class="text-slate-100">${simpRes.toFixed(4)}</strong></code>
+                    </div>
+                    ${isEquivalent ? `
+                        <div class="mt-1 p-2 bg-emerald-950/40 border border-emerald-800 text-emerald-450 rounded-lg font-bold text-center">
+                            ¡Equivalencia Demostrada! 🎉 (${origRes.toFixed(4)} = ${simpRes.toFixed(4)})
+                        </div>
+                    ` : `
+                        <div class="mt-1 p-2 bg-rose-950/40 border border-rose-800 text-rose-450 rounded-lg font-bold text-center">
+                            Los valores difieren. Revisa las aproximaciones numéricas.
+                        </div>
+                    `}
+                </div>
+            `;
+            resultBox.classList.remove('hidden');
+
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function formatPolynomialLaTeX(poly) {
+            const exponents = Object.keys(poly).map(Number).sort((a,b)=>b-a);
+            const filteredExponents = exponents.filter(e => poly[e] !== 0);
+            if (filteredExponents.length === 0) return "0";
+
+            let terms = [];
+            for (let i = 0; i < filteredExponents.length; i++) {
+                const exp = filteredExponents[i];
+                const coef = poly[exp];
+                
+                let termStr = "";
+                let absCoef = Math.abs(coef);
+                let formattedCoef = Number(absCoef.toFixed(2)).toString();
+
+                if (exp === 0) {
+                    termStr = formattedCoef;
+                } else {
+                    if (absCoef === 1) {
+                        termStr = "x";
+                    } else {
+                        termStr = formattedCoef + "x";
+                    }
+                    if (exp > 1) {
+                        termStr += "^" + exp;
+                    }
+                }
+
+                if (coef < 0) {
+                    termStr = "-" + termStr;
+                } else if (terms.length > 0) {
+                    termStr = "+" + termStr;
+                }
+                terms.push(termStr);
+            }
+            return terms.join("");
+        }
+
+        // --- TUTORIAL MODAL HELPER ---
+        function openTutorial() {
+            document.getElementById('tutorial-modal').classList.remove('hidden');
+        }
+        function closeTutorial() {
+            document.getElementById('tutorial-modal').classList.add('hidden');
+        }
+
+        // --- ARRANQUE ---
+        window.addEventListener('load', () => {
+            processAlgebraicFractions();
+        });
+    </script>
+</body>
+</html>
